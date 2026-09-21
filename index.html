@@ -299,6 +299,21 @@
   }
   .card:hover{ border-color: #33405c; transform: translateY(-3px); }
 
+  .other-list{ display:flex; flex-direction:column; gap:12px; margin-top:34px; }
+  .other-item{
+    display:flex; justify-content:space-between; align-items:baseline; gap:20px;
+    padding:16px 20px; background: var(--bg-panel); border:1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .other-item .other-txt strong{ font-family:'Space Grotesk', sans-serif; font-weight:600; }
+  .other-item .other-txt p{ color: var(--text-muted); font-size:0.9rem; margin-top:3px; }
+  .other-item a{ color: var(--teal); font-size:0.88rem; white-space:nowrap; }
+  .other-item a:hover{ text-decoration: underline; }
+  .other-head{ margin-top:56px; }
+  @media (max-width: 620px){
+    .other-item{ flex-direction:column; align-items:flex-start; gap:8px; }
+  }
+
   .card-status{
     font-family:'JetBrains Mono', monospace;
     font-size: 0.7rem;
@@ -378,6 +393,7 @@
   <div class="logo">Eduardo Batista</div>
   <ul id="navLinks">
     <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
     <li><a href="#habilidades">Habilidades</a></li>
     <li><a href="#projetos">Projetos</a></li>
     <li><a href="#contato">Contato</a></li>
@@ -389,7 +405,7 @@
 
 <header class="hero">
   <h1>Eduardo Batista</h1>
-  <p>Bacharel em Astronomia pela Universidade de São Paulo (USP) e mestrando no PPGMNE pela Universidade Federal do Paraná (UFPR), com experiência em análise de grandes volumes de dados e aprendizado de máquina aplicado. Em busca da primeira oportunidade na área de ciência de dados.</p>
+  <p>Bacharel em Astronomia pela Universidade de São Paulo (USP) e mestrando no PPGMNE pela Universidade Federal do Paraná (UFPR). Aberto a oportunidades em ciência e análise de dados.</p>
   <div class="hero-actions">
     <a href="#projetos" class="btn btn-primary">Ver projetos</a>
     <a href="#contato" class="btn btn-ghost">Entrar em contato</a>
@@ -399,11 +415,10 @@
 <section id="sobre">
   <div class="section-head">
     <div class="eyebrow mono">SOBRE MIM</div>
-    <h2>De observar o céu a explorar dados</h2>
   </div>
   <div class="about-grid">
     <div>
-      <p>Sou formado em <strong>Astronomia pela Universidade de São Paulo (USP)</strong>, onde minha pesquisa consistiu em identificar aglomerados estelares na Galáxia a partir de padrões nos dados dos objetos. Utilizando Machine Learning, otimizei um método existente, elevando sua eficiência de 61% para 82%.</p>
+      <p>Sou formado em <strong>Astronomia pela Universidade de São Paulo (USP)</strong>, onde minha pesquisa consistiu em identificar aglomerados estelares na Galáxia a partir de padrões nos dados dos objetos. Utilizando Machine Learning, otimizei um método existente, elevando a recuperação dessas estruturas de 62% para 81,3%.</p>
       <p>Ao longo desse processo, percebi que minha aptidão para trabalhar com grandes bases de dados poderia ser extrapolada para outras áreas, e decidi seguir carreira como analista de dados. Meu principal atributo nessa transição é a vontade de aprender novos métodos e ferramentas.</p>
       <p>Hoje sou <strong>mestrando no Programa de Pós-Graduação em Métodos Numéricos em Engenharia (PPGMNE) na Universidade Federal do Paraná (UFPR)</strong>, ampliando meu repertório na área de dados. Tenho conhecimento sólido em Machine Learning, estatística e Python, e venho aprimorando SQL e Power BI por meio dos projetos do meu portfólio.</p>
     </div>
@@ -411,7 +426,43 @@
       <div class="stat-row"><span>formação</span><span>Astronomia, USP</span></div>
       <div class="stat-row"><span>atual</span><span>Mestrado, PPGMNE / UFPR</span></div>
       <div class="stat-row"><span>stack</span><span>SQL · Python · Power BI</span></div>
+      <div class="stat-row"><span>pesquisa</span><span>PUB · PIBIC · FAPESP</span></div>
+      <div class="stat-row"><span>idiomas</span><span>Português · Inglês avançado</span></div>
     </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="section-head">
+    <div class="eyebrow mono">TRAJETÓRIA</div>
+    <h2>Onde eu venho trabalhando</h2>
+  </div>
+  <div class="skills-grid">
+
+    <div class="skill-item">
+      <div class="skill-top">
+        <span>Laboratório Nacional de Dados</span>
+        <span class="skill-level mono lvl-confortavel">atual</span>
+      </div>
+      <p>Projeto Turing: segmentação de perfis em dados de saúde pública do DATASUS, com PCA e K-Means.</p>
+    </div>
+
+    <div class="skill-item">
+      <div class="skill-top">
+        <span>Iniciação Científica &mdash; FAPESP</span>
+        <span class="skill-level mono lvl-aprimorando">2025&ndash;2026</span>
+      </div>
+      <p>Detecção com DBSCAN calibrado por varredura paramétrica e classificação com XGBoost interpretada via SHAP.</p>
+    </div>
+
+    <div class="skill-item">
+      <div class="skill-top">
+        <span>Iniciação Científica &mdash; PIBIC/CNPq e PUB/USP</span>
+        <span class="skill-level mono lvl-aprimorando">2023&ndash;2025</span>
+      </div>
+      <p>Análise exploratória de dados multidimensionais e clustering para identificação e caracterização de grupos.</p>
+    </div>
+
   </div>
 </section>
 
@@ -482,11 +533,41 @@
 
     <div class="card">
       <span class="card-status status-done">concluído</span>
-      <h3>Detecção de Aglomerados Abertos: TCC</h3>
-      <p>Uso de aprendizado de máquina para detectar aglomerados estelares em dados do Gaia, aumentando a recuperação de 62% para 81,3%.</p>
+      <h3>Impacto da Estratégia Saúde da Família</h3>
+      <p>Painel municipal 2007&ndash;2023 integrando 7 bases públicas. Difference-in-Differences escalonado com efeitos fixos de município e ano, e XGBoost + SHAP na análise de resíduos. Efeito estimado de 10% nas internações por ICSAP.</p>
       <div class="tags">
         <span class="tag">Python</span>
-        <span class="tag">Machine Learning</span>
+        <span class="tag">Inferência Causal</span>
+        <span class="tag">XGBoost</span>
+        <span class="tag">DataSUS</span>
+      </div>
+      <div class="card-links">
+        <a href="https://github.com/eduardo-batista7" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-status status-done">concluído</span>
+      <h3>Desempenho Municipal no ENEM</h3>
+      <p>Modelo XGBoost para prever a nota média dos municípios a partir de indicadores socioeconômicos, escolares e de gasto público, com SHAP para quantificar o peso de cada fator.</p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">XGBoost</span>
+        <span class="tag">SHAP</span>
+      </div>
+      <div class="card-links">
+        <a href="https://github.com/eduardo-batista7/analise-temporal-enem" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-status status-done">concluído</span>
+      <h3>Detecção de Aglomerados Abertos: TCC</h3>
+      <p>Uso de aprendizado de máquina para detectar aglomerados estelares em dados do Gaia, com recuperação de 81,3% contra 62% do principal método da literatura.</p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">DBSCAN</span>
+        <span class="tag">XGBoost</span>
       </div>
       <div class="card-links">
         <a href="TCC-Eduardo-Batista.pdf" target="_blank">Ler o TCC</a>
@@ -494,42 +575,35 @@
       </div>
     </div>
 
-    <div class="card">
-      <span class="card-status status-done">concluído</span>
-      <h3>Olist Marketplace</h3>
-      <p>Análise do e-commerce da Olist entre 2016 e 2018: faturamento, produtos mais vendidos, avaliações e outras métricas de negócio.</p>
-      <div class="tags">
-        <span class="tag">PostgreSQL</span>
-        <span class="tag">Power BI</span>
-        <span class="tag">Python</span>
-      </div>
-      <div class="card-links">
-        <a href="https://app.powerbi.com/links/hxjhoszw1Y?ctid=c37b37a3-e9e2-42f9-bc67-4b9b738e1df0&pbi_source=linkShare" target="_blank">Power BI</a>
-        <a href="https://github.com/eduardo-batista7/analise-ecommerce-brasil" target="_blank">GitHub</a>
-      </div>
-    </div>
+  </div>
 
-    <div class="card">
-      <span class="card-status status-done">concluído</span>
-      <h3>Dengue no Brasil (2000–2010)</h3>
-      <p>Análise exploratória de dados públicos de dengue no recorte 2000–2010, buscando padrões temporais e territoriais da doença.</p>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">Pandas</span>
-        <span class="tag">DataSUS</span>
-      </div>
-      <div class="card-links">
-        <a href="https://github.com/eduardo-batista7/analise-dengue-brasil" target="_blank">GitHub</a>
-      </div>
+  <div class="section-head other-head">
+    <div class="eyebrow mono">OUTROS PROJETOS</div>
+  </div>
+  <div class="other-list">
+    <div class="other-item">
+      <div class="other-txt"><strong>Olist Marketplace</strong>
+        <p>E-commerce brasileiro entre 2016 e 2018: faturamento, produtos e avaliações em dashboard.</p></div>
+      <a href="https://github.com/eduardo-batista7/analise-ecommerce-brasil" target="_blank">GitHub &rarr;</a>
     </div>
-
+    <div class="other-item">
+      <div class="other-txt"><strong>Extração de faturas com IA generativa</strong>
+        <p>Leitura automática de documentos fiscais e conversão em dados estruturados.</p></div>
+      <a href="https://github.com/eduardo-batista7/extracao-faturas-genai" target="_blank">GitHub &rarr;</a>
+    </div>
+    <div class="other-item">
+      <div class="other-txt"><strong>Dengue no Brasil (2000&ndash;2010)</strong>
+        <p>Análise exploratória de dados públicos em busca de padrões temporais e territoriais.</p></div>
+      <a href="https://github.com/eduardo-batista7/analise-dengue-brasil" target="_blank">GitHub &rarr;</a>
+    </div>
+  </div>
   </div>
 </section>
 
 <section id="contato">
   <div class="contact-box">
     <h2>Vamos conversar?</h2>
-    <p>Estou aberto a trocar ideias, oportunidades e conexões na área de dados.</p>
+    <p>Estou aberto a oportunidades em ciência e análise de dados, e sempre disposto a trocar ideias e conexões.</p>
     <div class="contact-links">
       <a href="mailto:eduardobatista770@gmail.com" class="btn btn-primary">E-mail</a>
       <a href="https://wa.me/5541984290476" target="_blank" class="btn btn-ghost">WhatsApp</a>
